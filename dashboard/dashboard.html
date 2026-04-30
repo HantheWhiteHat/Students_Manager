@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Students Manager — Dashboard</title>
+  <meta name="description" content="Real-time student monitoring dashboard" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="dashboard-layout">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-brand">
+        <span>🎓</span>
+        <span>Students Manager</span>
+        <div class="dot"></div>
+      </div>
+      <div class="header-right">
+        <div class="conn-badge" id="connBadge">
+          <span class="status-dot"></span>
+          <span id="connText">Đang kết nối...</span>
+        </div>
+        <button class="btn-logout" id="logoutBtn">Đăng xuất</button>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main-content">
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card total">
+          <div class="label">Tổng học sinh</div>
+          <div class="value" id="statTotal">0</div>
+        </div>
+        <div class="stat-card focused">
+          <div class="label">Đang tập trung</div>
+          <div class="value" id="statFocus">0</div>
+        </div>
+        <div class="stat-card blurred">
+          <div class="label">Mất tập trung</div>
+          <div class="value" id="statBlur">0</div>
+        </div>
+        <div class="stat-card offline">
+          <div class="label">Cảnh báo hôm nay</div>
+          <div class="value" id="statAlert">0</div>
+        </div>
+      </div>
+
+      <!-- Student grid -->
+      <div class="section-title">Học sinh đang online</div>
+      <div class="student-grid" id="studentGrid">
+        <div class="empty-state" id="emptyState">
+          <div class="icon">📡</div>
+          <p>Chưa có học sinh nào kết nối</p>
+        </div>
+      </div>
+
+      <!-- Log panel -->
+      <div class="section-title">Nhật ký hoạt động</div>
+      <div class="log-panel">
+        <div class="log-panel-header">
+          <h3>Sự kiện gần đây</h3>
+          <button class="btn-logout" id="clearLogBtn" style="font-size:11px;padding:3px 10px">Xoá</button>
+        </div>
+        <div class="log-list" id="logList">
+          <div style="padding:20px;text-align:center;font-size:13px;color:var(--text-muted)">Chưa có sự kiện nào</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Audio for alerts -->
+  <audio id="alertSound" preload="auto">
+    <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAA..." type="audio/wav" />
+  </audio>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

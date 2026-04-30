@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self' 'unsafe-inline' https: wss:; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:;">
+  <title>Students Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Login Screen ──────────────────────────────────────────────────── -->
+  <div id="loginScreen">
+    <div class="login-card">
+      <div class="logo-wrap">
+        <span class="logo-icon">🎓</span>
+        <div class="logo-title">Students Manager</div>
+        <div class="logo-sub">Vui lòng nhập thông tin để vào lớp học</div>
+      </div>
+
+      <div class="form-row">
+        <label for="inputName">Họ và tên</label>
+        <input type="text" id="inputName" placeholder="Nguyễn Văn A" maxlength="60" />
+      </div>
+
+      <div class="form-row">
+        <label for="inputClass">Lớp học</label>
+        <input type="text" id="inputClass" placeholder="Lớp Toán - Thứ 3" maxlength="60" />
+      </div>
+
+      <button class="btn-enter" id="enterBtn">Vào lớp học →</button>
+
+      <div class="login-status" id="loginStatus"></div>
+    </div>
+  </div>
+
+  <!-- ── Session Screen ────────────────────────────────────────────────── -->
+  <div id="sessionScreen">
+    <header class="session-header">
+      <div class="brand">
+        🎓 <span>Students Manager</span>
+      </div>
+      <div class="session-info">
+        <div class="student-tag">
+          <span>👤</span>
+          <span id="headerName">—</span>
+        </div>
+        <div class="status-indicator" id="statusIndicator">
+          <div class="dot"></div>
+          <span class="label" id="statusLabel">Đang học</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="webview-container">
+      <webview
+        id="meetView"
+        src="https://meet.google.com"
+        allowpopups="false"
+        useragent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+      ></webview>
+
+      <!-- Overlay khi học sinh mất focus -->
+      <div class="blur-overlay" id="blurOverlay">
+        <div class="warning-icon">⚠️</div>
+        <div class="warning-title">Bạn đã rời màn hình!</div>
+        <div class="warning-sub">Giáo viên đã được thông báo. Hãy quay lại tập trung ngay nhé!</div>
+        <div class="blur-timer-display" id="blurTimerDisplay">0:00</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
